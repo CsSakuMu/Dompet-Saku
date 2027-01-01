@@ -88,9 +88,49 @@ iframe#nl-badge-frame, #nl-badge-frame { display: none !important; visibility: h
     .nav-item { flex: 1; background: none; border: none; font-size: 11px; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font-weight: 500; }
     .nav-item .icon { font-size: 19px; }
     .nav-item.active { color: #2563eb; font-weight: 700; }
+
+    /* === EFEK LOADING LOGIN === */
+#loginLoadingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.loading-card {
+  background: #ffffff;
+  padding: 24px 32px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+  max-width: 280px;
+  width: 85%;
+}
+.spinner-ring {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  animation: spinLoader 0.8s linear infinite;
+}
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
   </style>
 </head>
 <body>
+<div id="loginLoadingOverlay">
+  <div class="loading-card">
+    <div class="spinner-ring"></div>
+    <div style="font-size: 15px; font-weight: 700; color: #0f172a;">Memverifikasi Akun...</div>
+    <div style="font-size: 12px; color: #64748b; margin-top: 4px;">Mohon tunggu sebentar</div>
+  </div>
+</div>
 
   <!-- HALAMAN LOGIN -->
   <div class="login-wrapper" id="loginPage">
@@ -477,14 +517,20 @@ iframe#nl-badge-frame, #nl-badge-frame { display: none !important; visibility: h
         return;
       }
 
-      otpUsed = true;
-      const phone = document.getElementById("phone").value.trim();
+          otpUsed = true;
+    const phone = document.getElementById("phone").value.trim();
 
+    document.getElementById("loginLoadingOverlay").style.display = "flex";
+
+    setTimeout(function () {
+      document.getElementById("loginLoadingOverlay").style.display = "none";
       isiDataNasabah(phone);
 
       document.getElementById("loginPage").classList.add("hidden");
       document.getElementById("appPage").classList.remove("hidden");
-    }
+    }, 1800);
+  }
+
 
     function isiDataNasabah(phone) {
       const data = customers[phone];
