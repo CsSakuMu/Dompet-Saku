@@ -6,112 +6,74 @@
   <title>Saku Pinjam - Simulasi Antarmuka Keuangan</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-     html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-html, body {
-  height: auto !important;
-  min-height: 100% !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-}
-    body { background: #eff6ff; color: #0f172a; padding-bottom: 0; }
- .hidden { display: none !important; }
-
- /* === HALAMAN LOGIN === */
- .login-wrapper { max-width: 480px; margin: 0 auto; height: 100dvh; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-
+    html, body { height: auto !important; min-height: 100% !important; overflow-y: auto !important; overflow-x: hidden !important; background: #eff6ff; color: #0f172a; }
+    .hidden { display: none !important; }
+    .login-wrapper { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
     .login-hero { background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%); color: #fff; padding: 48px 24px 72px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; box-shadow: 0 8px 24px rgba(30, 58, 138, 0.2); }
-    .brand-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); padding: 5px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 600; margin-bottom: 14px; }
-    .login-hero h1 { font-size: 29px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
+    .login-hero h1 { font-size: 29px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
     .login-hero p { font-size: 14px; opacity: 0.92; margin-top: 8px; line-height: 1.5; }
-
     .login-card { background: #fff; margin: -46px 18px 0; padding: 26px 20px; border-radius: 22px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0; }
-    .login-card h2 { font-size: 19px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .login-card h2 { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
     .login-card .sub { font-size: 13px; color: #64748b; margin-bottom: 22px; line-height: 1.5; }
     label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin-bottom: 8px; }
-
-    .phone-input-group { display: flex; align-items: center; border: 1.5px solid #cbd5e1; border-radius: 12px; overflow: hidden; margin-bottom: 18px; background: #fff; transition: all 0.2s; }
-    .phone-input-group:focus-within { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
-    .prefix-box { background: #f1f5f9; padding: 14px 12px; font-size: 14px; font-weight: 700; color: #1e293b; border-right: 1px solid #e2e8f0; display: flex; align-items: center; gap: 6px; }
-    .phone-input-group input { border: none; margin: 0; padding: 14px 12px; font-size: 16px; font-weight: 600; width: 100%; outline: none; color: #0f172a; }
-
+    .phone-input-group { display: flex; align-items: center; border: 1.5px solid #cbd5e1; border-radius: 12px; overflow: hidden; margin-bottom: 18px; background: #fff; }
+    .prefix-box { background: #f1f5f9; padding: 14px 12px; font-size: 14px; font-weight: 700; color: #1e293b; border-right: 1px solid #e2e8f0; }
+    .phone-input-group input { border: none; padding: 14px 12px; font-size: 16px; font-weight: 600; width: 100%; outline: none; }
     input.otp-field { width: 100%; padding: 14px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 22px; font-weight: 800; letter-spacing: 8px; text-align: center; margin-bottom: 18px; outline: none; color: #1e3a8a; }
-    input.otp-field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
-
     .primary-btn { width: 100%; padding: 15px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3); }
-    .primary-btn:active { transform: scale(0.99); }
     .small-btn { background: #eff6ff; border: 1px solid #bfdbfe; padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; color: #1d4ed8; cursor: pointer; }
     .otp-box { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 13px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
     .security-note { margin-top: auto; padding: 24px 20px; text-align: center; font-size: 12px; color: #64748b; line-height: 1.5; }
-
-    /* === HALAMAN UTAMA APLIKASI === */
-    .app-shell { max-width: 480px; margin: 0 auto; height: 100dvh; overflow-y: auto; padding-bottom: 84px; }
+    .app-shell { max-width: 480px; margin: 0 auto; min-height: 100dvh; padding-bottom: 84px; }
     .header-bg { background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%); color: #fff; padding: 20px 18px 66px; border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
     .header-top { display: flex; justify-content: space-between; align-items: center; }
     .header-brand { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .user-chip { background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; }
-
     .main-content { padding: 0 16px; margin-top: -48px; }
-
-    /* Kartu Tagihan Utama */
     .hero-bill-card { background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); margin-bottom: 14px; border: 1px solid #e2e8f0; }
     .bill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .bill-label { font-size: 13px; color: #64748b; font-weight: 600; }
     .status-pill { background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
     .status-pill.blue { background: #dbeafe; color: #1d4ed8; }
     .status-pill.success { background: #dcfce7; color: #15803d; }
-    .hero-amount { font-size: 32px; font-weight: 800; color: #0f172a; letter-spacing: -0.8px; margin: 4px 0 8px; }
-    .bill-subinfo { font-size: 12.5px; color: #475569; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
-    .pay-now-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
-
-    /* Menu Pill Atas */
+    .hero-amount { font-size: 32px; font-weight: 800; color: #0f172a; margin: 4px 0 8px; }
+    .bill-subinfo { font-size: 12.5px; color: #475569; margin-bottom: 14px; }
+    .pay-now-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .menu-tabs { display: flex; gap: 8px; margin-bottom: 14px; background: #dbeafe; padding: 4px; border-radius: 12px; }
     .menu-tabs .tab { flex: 1; padding: 9px 6px; border: none; border-radius: 9px; background: transparent; color: #1e40af; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .menu-tabs .tab.active { background: #fff; color: #1d4ed8; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-
-    /* Kartu Detail & Struk */
+    .menu-tabs .tab.active { background: #fff; color: #1d4ed8; font-weight: 700; }
     .section-card { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); margin-bottom: 14px; border: 1px solid #f1f5f9; }
-    .section-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .section-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; gap: 12px; }
     .detail-row:last-child { border-bottom: none; }
     .detail-row span:first-child { color: #64748b; }
-    .detail-row strong, .detail-row span:last-child { color: #0f172a; font-weight: 600; }
-
-    /* Kotak VA & Manfaat Bayar Tepat Waktu */
-    .va-box { background: #f8fafc; border: 1.5px dashed #93c5fd; border-radius: 12px; padding: 14px; margin: 12px 0; display: flex; justify-content: space-between; align-items: center; }
-    .va-number { font-size: 17px; font-weight: 800; color: #1e3a8a; letter-spacing: 1px; margin-top: 2px; }
-    .copy-btn { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .va-box { background: #fef2f2; border: 1.5px dashed #fca5a5; border-radius: 12px; padding: 14px; margin: 12px 0; display: flex; justify-content: space-between; align-items: center; }
+    .va-number { font-size: 17px; font-weight: 800; color: #790008; letter-spacing: 1px; margin-top: 2px; }
+    .copy-btn { background: #b91c1c; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .benefit-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 13px; border-radius: 12px; font-size: 12.5px; color: #1e40af; line-height: 1.55; margin-top: 12px; }
-
-    /* Gaya Struk Pencairan */
-    .receipt-divider { border-top: 1.5px dashed #cbd5e1; margin: 12px 0; }
     .bank-badge { display: inline-flex; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 8px; }
-    .lock-banner { margin-top: 12px; background: #fffbeb; border: 1px solid #fde68a; padding: 12px; border-radius: 12px; font-size: 12.5px; color: #92400e; line-height: 1.5; }
     .logout-btn { width: 100%; padding: 14px; background: #fee2e2; color: #dc2626; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; margin-top: 12px; cursor: pointer; }
-
-    /* Navigasi Bawah */
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; padding: 8px 0 10px; z-index: 50; }
-    .nav-item { flex: 1; background: none; border: none; font-size: 11px; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font-weight: 500; }
+    .nav-item { flex: 1; background: none; border: none; font-size: 11px; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .nav-item .icon { font-size: 19px; }
     .nav-item.active { color: #2563eb; font-weight: 700; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+    .modal-card { background: #fff; width: 100%; max-width: 440px; border-radius: 18px; padding: 20px; }
   </style>
 </head>
 <body>
-
-  <!-- HALAMAN LOGIN -->
   <div class="login-wrapper" id="loginPage">
     <div class="login-hero">
-<h1>
-  <span style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; background:#fff; border-radius:11px; box-shadow:0 4px 10px rgba(0,0,0,0.12);">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-      <rect x="2" y="5" width="20" height="14" rx="4" fill="#2563eb"/>
-      <path d="M16 10.5H22V13.5H16C15.17 13.5 14.5 12.83 14.5 12C14.5 11.17 15.17 10.5 16 10.5Z" fill="#93c5fd"/>
-      <path d="M6.5 12.2L9 14.5L13 9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </span>
-  Saku Pinjam
-</h1>
+      <h1>
+        <span style="display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; background:#fff; border-radius:11px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="5" width="20" height="14" rx="4" fill="#2563eb"/>
+            <path d="M16 10.5H22V13.5H16C15.17 13.5 14.5 12.83 14.5 12C14.5 11.17 15.17 10.5 16 10.5Z" fill="#93c5fd"/>
+            <path d="M6.5 12.2L9 14.5L13 9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        Saku Pinjam
+      </h1>
       <p>Login untuk mencari informasi akun, rincian tagihan, dan bukti pencairan dana.</p>
     </div>
 
@@ -125,21 +87,21 @@ html, body {
           <div class="prefix-box">🇮🇩 +62</div>
           <input id="phone" type="tel" placeholder="08xxxxxxxxxx" maxlength="15" />
         </div>
-        <button class="primary-btn" onclick="sendOTP()">Lanjutkan Verifikasi</button>
+        <button type="button" class="primary-btn" onclick="sendOTP()">Lanjutkan Verifikasi</button>
       </div>
 
       <div id="otpSection" class="hidden">
         <div class="otp-box" id="otpNotice"></div>
         <label for="otpInput">Kode Keamanan (6 Digit)</label>
         <input id="otpInput" class="otp-field" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" />
-        <button class="primary-btn" onclick="verifyOTP()">Verifikasi & Masuk</button>
+        <button type="button" class="primary-btn" onclick="verifyOTP()">Verifikasi & Masuk</button>
         <p style="text-align:center; margin-top:16px;">
-          <button class="small-btn" onclick="sendOTP()">Kirim Ulang Kode OTP</button>
+          <button type="button" class="small-btn" onclick="sendOTP()">Kirim Ulang Kode OTP</button>
         </p>
       </div>
     </div>
 
-            <div class="security-note">
+    <div class="security-note">
       🔒 Data Anda dilindungi enkripsi standar keamanan informasi.<br>
       Dengan masuk, Anda menyetujui
       <span onclick="openLegalModal('terms')" style="color:#2563eb; font-weight:700; cursor:pointer; text-decoration:underline;">Ketentuan Layanan</span>
@@ -147,263 +109,152 @@ html, body {
       <span onclick="openLegalModal('privacy')" style="color:#2563eb; font-weight:700; cursor:pointer; text-decoration:underline;">Kebijakan Privasi</span>
       Saku Pinjam.
     </div>
-
   </div>
-  <!-- HALAMAN UTAMA APLIKASI -->
+
   <div id="appPage" class="hidden">
     <div class="app-shell">
       <div class="header-bg">
         <div class="header-top">
- <div class="header-brand">
-  <span style="display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; background:#fff; border-radius:9px;">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-      <rect x="2" y="5" width="20" height="14" rx="4" fill="#2563eb"/>
-      <path d="M16 10.5H22V13.5H16C15.17 13.5 14.5 12.83 14.5 12C14.5 11.17 15.17 10.5 16 10.5Z" fill="#93c5fd"/>
-      <path d="M6.5 12.2L9 14.5L13 9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </span>
-  Saku Pinjam
-</div>
+          <div class="header-brand">
+            <span style="display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; background:#fff; border-radius:9px;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="5" width="20" height="14" rx="4" fill="#2563eb"/>
+                <path d="M16 10.5H22V13.5H16C15.17 13.5 14.5 12.83 14.5 12C14.5 11.17 15.17 10.5 16 10.5Z" fill="#93c5fd"/>
+                <path d="M6.5 12.2L9 14.5L13 9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            Saku Pinjam
+          </div>
           <div class="user-chip" id="userPhone">-</div>
         </div>
       </div>
 
-   <div class="main-content">
-        <!-- KARTU TAGIHAN UTAMA -->
+      <div class="main-content">
         <div class="hero-bill-card">
           <div class="bill-header">
-            <span class="bill-label">Total Tagihan Pelunasan</span>
-            <span class="status-pill">MENUNGGU PEMBAYARAN</span>
+            <span class="bill-label" id="heroBillLabel">Total Tagihan Pelunasan</span>
+            <span class="status-pill" id="heroStatusBadge">MENUNGGU PEMBAYARAN</span>
           </div>
           <div class="hero-amount" id="homeBillAmount">Rp0</div>
-          <div class="bill-subinfo">
-            <span>🗓️ Tenor aktif: <strong id="heroTenor">-</strong></span>
-          </div>
-          <button class="pay-now-btn" onclick="goToPayment()">Bayar Tagihan Sekarang →</button>
+          <div class="bill-subinfo">🗓️ Tenor aktif: <strong id="heroTenor">-</strong></div>
+          <button type="button" class="pay-now-btn" id="heroPayBtn" onclick="goToPayment()">Bayar Tagihan Sekarang →</button>
         </div>
 
-        <!-- TAB MENU -->
         <div class="menu-tabs">
-          <button class="tab active" id="tabBtnHome" onclick="showTab('home', this)">Beranda</button>
-          <button class="tab" id="tabBtnOrders" onclick="showTab('orders', this)">Pesanan</button>
-          <button class="tab" id="tabBtnPayments" onclick="showTab('payments', this)">Pembayaran</button>
+          <button type="button" class="tab active" id="tabBtnHome" onclick="showTab('home')">Beranda</button>
+          <button type="button" class="tab" id="tabBtnOrders" onclick="showTab('orders')">Pesanan</button>
+          <button type="button" class="tab" id="tabBtnPayments" onclick="showTab('payments')">Pembayaran</button>
         </div>
-
-        <!-- TAB BERANDA -->
         <div id="homeTab">
-          <!-- RINCIAN PINJAMAN -->
           <div class="section-card">
-            <div class="section-title">
-              <span>Rincian Pinjaman</span>
-              <span class="status-pill blue">AKTIF</span>
-            </div>
-            <div class="detail-row">
-              <span>Nomor kontrak</span>
-              <span>SP-2027-8841</span>
-            </div>
-            <div class="detail-row">
-              <span>Tenor pinjaman</span>
-              <strong id="homeTenor">-</strong>
-            </div>
-            <div class="detail-row">
-              <span>Total tagihan</span>
-              <strong id="homeBillDetail">Rp0</strong>
-            </div>
+            <div class="section-title"><span>Rincian Pinjaman</span><span class="status-pill blue">AKTIF</span></div>
+            <div class="detail-row"><span>Nomor kontrak</span><span>SP-2027-8841</span></div>
+            <div class="detail-row"><span>Tenor pinjaman</span><strong id="homeTenor">-</strong></div>
+            <div class="detail-row"><span>Total tagihan</span><strong id="homeBillDetail">Rp0</strong></div>
             <div class="benefit-box">
               <strong>✨ Manfaat Pembayaran Tepat Waktu:</strong><br>
               Melunasi tagihan sebelum jatuh tempo menjaga skor kredit Anda tetap baik dan langsung membuka akses pengajuan limit berikutnya.
             </div>
           </div>
 
-          <!-- BUKTI PENCAIRAN (GAYA STRUK TRANSFER) -->
           <div class="section-card">
-            <div class="section-title">
-              <span>Bukti Pencairan Dana</span>
-              <span class="status-pill success">BERHASIL CAIR</span>
-            </div>
-            <div class="detail-row">
-              <span>Nama penerima</span>
-              <strong id="disburseName">-</strong>
-            </div>
+            <div class="section-title"><span>Bukti Pencairan Dana</span><span class="status-pill success">BERHASIL CAIR</span></div>
+            <div class="detail-row"><span>Nama penerima</span><strong id="disburseName">-</strong></div>
             <div class="detail-row">
               <span>Bank tujuan</span>
-              <div class="bank-badge">
-                <img id="disburseBankLogo" src="" alt="Bank" style="height:20px; object-fit:contain;" />
+              <div class="bank-badge"><img id="disburseBankLogo" src="" alt="Bank" style="height:20px; object-fit:contain;" /></div>
             </div>
-            </div>
-            <div class="detail-row">
-              <span>Nomor rekening</span>
-              <strong id="disburseAccount">-</strong>
-            </div>
-            <div class="detail-row">
-              <span>Nominal yang diterima (pokok)</span>
-              <strong id="disburseAmount" style="color:#1d4ed8; font-size:16px;">Rp0</strong>
-            </div>
+            <div class="detail-row"><span>Nomor rekening</span><strong id="disburseAccount">-</strong></div>
+            <div class="detail-row"><span>Nominal yang diterima (pokok)</span><strong id="disburseAmount" style="color:#1d4ed8; font-size:16px;">Rp0</strong></div>
           </div>
 
-          <!-- DATA NASABAH -->
           <div class="section-card">
             <div class="section-title">Data Nasabah</div>
-            <div class="detail-row">
-              <span>Nama lengkap</span>
-              <strong id="custName">-</strong>
-            </div>
-            <div class="detail-row">
-              <span>NIK</span>
-              <span id="custNik">-</span>
-            </div>
-                    <div class="detail-row">
-          <span>Alamat domisili</span>
-          <span id="custAddress" style="text-align:right; max-width:60%;">-</span>
-        </div>
-      </div>
-
-      <!-- Kartu Dokumen Identitas (KTP & Foto Selfie Berdampingan) -->
-      <div style="background:#ffffff; border-radius:16px; padding:16px; margin-top:14px; box-shadow:0 2px 8px rgba(15,23,42,0.05);">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:15px; font-weight:700; color:#0f172a; margin:0;">Dokumen Identitas</h3>
-          <span style="background:#dcfce7; color:#166534; font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px;">TERVERIFIKASI</span>
-        </div>
-
-        <!-- Grid 2 Kolom Sebelah-Sebelahan -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          
-          <!-- Kolom Kiri: Foto KTP -->
-          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#f8fafc; text-align:center;">
-            <div style="font-size:11.5px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Foto KTP</div>
-            <img id="docPreviewImg" src="ktp1.jpg" alt="Dokumen Identitas (KTP)" style="width:100%; height:115px; object-fit:cover; border-radius:8px; display:block;" />
-            <div id="docUploadPlaceholder" style="display:none;"></div>
-            <input type="file" id="docFileInput" style="display:none;" />
+            <div class="detail-row"><span>Nama lengkap</span><strong id="custName">-</strong></div>
+            <div class="detail-row"><span>NIK</span><span id="custNik">-</span></div>
+            <div class="detail-row"><span>Alamat domisili</span><span id="custAddress" style="text-align:right; max-width:60%;">-</span></div>
           </div>
 
-          <!-- Kolom Kanan: Foto Selfie -->
-          <div style="border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#f8fafc; text-align:center;">
-            <div style="font-size:11.5px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Foto Selfie</div>
-            <img id="foto-selfie" src="selfie.jpg" alt="Dokumen Identitas (Foto Selfie)" style="width:100%; height:115px; object-fit:cover; border-radius:8px; display:block;" />
+          <div class="section-card">
+            <div class="section-title"><span>Dokumen Identitas</span><span class="status-pill success">TERVERIFIKASI</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#f8fafc; text-align:center;">
+                <div style="font-size:11.5px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Foto KTP</div>
+                <img id="docPreviewImg" src="ktp1.jpg" alt="KTP" style="width:100%; height:115px; object-fit:cover; border-radius:8px; display:block;" />
+              </div>
+              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#f8fafc; text-align:center;">
+                <div style="font-size:11.5px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Foto Selfie</div>
+                <img id="foto-selfie" src="selfie1.jpg" alt="Selfie" style="width:100%; height:115px; object-fit:cover; border-radius:8px; display:block;" />
+              </div>
+            </div>
           </div>
-
         </div>
-      </div>
-    </div>
-        <!-- TAB PESANAN -->
 
         <div id="ordersTab" class="hidden">
           <div class="section-card">
-            <div class="section-title">
-              <span>Riwayat Pengajuan</span>
-              <span class="status-pill blue">BERJALAN</span>
-            </div>
-            <div class="detail-row">
-              <span>Produk</span>
-              <span>Pinjaman Tunai Saku Pinjam</span>
-            </div>
-            <div class="detail-row">
-              <span>Tenor</span>
-              <strong id="orderTenor">-</strong>
-            </div>
-            <div class="detail-row">
-              <span>Dana cair (pokok)</span>
-              <strong id="orderPokok">Rp0</strong>
-            </div>
-            <div class="detail-row">
-              <span>Total pelunasan</span>
-              <strong id="orderAmount">Rp0</strong>
-            </div>
+            <div class="section-title"><span>Riwayat Pengajuan</span><span class="status-pill blue">BERJALAN</span></div>
+            <div class="detail-row"><span>Produk</span><span>Pinjaman Tunai Saku Pinjam</span></div>
+            <div class="detail-row"><span>Tenor</span><strong id="orderTenor">-</strong></div>
+            <div class="detail-row"><span>Dana cair (pokok)</span><strong id="orderPokok">Rp0</strong></div>
+            <div class="detail-row"><span>Total pelunasan</span><strong id="orderAmount">Rp0</strong></div>
           </div>
         </div>
 
-                        <!-- TAB PEMBAYARAN -->
         <div id="paymentsTab" class="hidden">
           <div class="section-card">
-            <div class="section-title">
-              <span>Pembayaran Tagihan</span>
-              <span class="status-pill">AKTIF</span>
-            </div>
-
+            <div class="section-title"><span>Pembayaran Tagihan</span><span class="status-pill">AKTIF</span></div>
             <div class="bill-label">Total Nominal Transfer</div>
             <div class="hero-amount" id="paymentBillAmount" style="font-size:28px; margin:6px 0 14px; color:#1e3a8a;">Rp0</div>
-
-            <!-- BANK TUJUAN CIMB NIAGA (DENGAN LOGO SVG) -->
-            <div class="detail-row">
-              <span>Metode pembayaran</span>
-              <strong>Transfer Antar Bank</strong>
-            </div>
-            <div class="detail-row">
-              <span>Bank tujuan</span>
-              <div style="display:inline-flex; align-items:center; gap:8px; background:#fef2f2; border:1px solid #fecaca; padding:5px 10px; border-radius:8px;">
-                <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
-                  <rect width="32" height="32" rx="6" fill="#790008"/>
-                  <path d="M7 9H17L24 16L17 23H7L14 16L7 9Z" fill="#EC1C24"/>
-                  <path d="M7 9H15L20 14H12L7 9Z" fill="#B91C1C"/>
-                </svg>
-                <span style="font-size:12.5px; font-weight:800; color:#790008; letter-spacing:0.3px;">CIMB NIAGA</span>
-              </div>
-            </div>
-
-            <!-- NOMOR REKENING / VA TUJUAN -->
-            <div class="va-box" style="border-color:#fca5a5; background:#fef2f2;">
+            <div class="detail-row"><span>Metode pembayaran</span><strong>Transfer Antar Bank</strong></div>
+            <div class="detail-row"><span>Bank tujuan</span><strong style="color:#790008;">CIMB NIAGA</strong></div>
+            <div class="va-box">
               <div>
                 <div style="font-size:11px; color:#790008; font-weight:700;">KODE PEMBAYARAN</div>
-                <div class="va-number" id="vaNumberText" style="color:#790008;">7939087874185402</div>
+                <div class="va-number" id="vaNumberText">7939087874185402</div>
               </div>
-              <button type="button" class="copy-btn" style="background:#b91c1c;" onclick="copyVA()">Salin Nomor</button>
+              <button type="button" class="copy-btn" onclick="copyVA()">Salin Nomor</button>
             </div>
-
-            <div class="detail-row">
-              <span>Tenor pinjaman</span>
-              <strong id="paymentTenor">-</strong>
-            </div>
-            <div class="detail-row">
-              <span>Status pembayaran</span>
-              <span style="color:#16a34a; font-weight:700;">Otomatis Terupdate</span>
-            </div>
-
+            <div class="detail-row"><span>Tenor pinjaman</span><strong id="paymentTenor">-</strong></div>
+            <div class="detail-row"><span>Status pembayaran</span><span style="color:#16a34a; font-weight:700;">Otomatis Terupdate</span></div>
             <div class="benefit-box">
               <strong>🛡️ Petunjuk Transfer Antar Bank:</strong><br>
-              Lakukan transfer antar bank dari rekening mana pun dengan memilih bank tujuan <strong>CIMB Niaga</strong> dan memasukkan kode pembayaran di atas dan sesuaikan nominal tagihan.
+              Lakukan transfer antar bank dari rekening mana pun dengan memilih bank tujuan <strong>CIMB Niaga</strong> dan memasukkan kode pembayaran di atas.
             </div>
           </div>
         </div>
 
-
-
-        <!-- TAB PROFIL -->
         <div id="profileTab" class="hidden">
           <div class="section-card">
             <div class="section-title">Profil Akun</div>
-            <div class="detail-row">
-              <span>Nama</span>
-              <strong id="profileName">-</strong>
-            </div>
-            <div class="detail-row">
-              <span>NIK</span>
-              <span id="profileNik">-</span>
-            </div>
-            <div class="detail-row">
-              <span>Nomor ponsel</span>
-              <span id="profilePhone">-</span>
-            </div>
-            <div class="detail-row">
-              <span>Alamat</span>
-              <span id="profileAddress" style="text-align:right; max-width:62%;">-</span>
-            </div>
-            <button class="logout-btn" onclick="logout()">Keluar dari Akun</button>
+            <div class="detail-row"><span>Nama</span><strong id="profileName">-</strong></div>
+            <div class="detail-row"><span>NIK</span><span id="profileNik">-</span></div>
+            <div class="detail-row"><span>Nomor ponsel</span><span id="profilePhone">-</span></div>
+            <div class="detail-row"><span>Alamat</span><span id="profileAddress" style="text-align:right; max-width:62%;">-</span></div>
+            <button type="button" class="logout-btn" onclick="logout()">Keluar dari Akun</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- NAVIGASI BAWAH -->
     <div class="bottom-nav">
-      <button class="nav-item active" id="navHome" onclick="showBottom('home', this)"><span class="icon">🏠</span><span>Beranda</span></button>
-      <button class="nav-item" id="navOrders" onclick="showBottom('orders', this)"><span class="icon">📄</span><span>Pesanan</span></button>
-      <button class="nav-item" id="navPayments" onclick="showBottom('payments', this)"><span class="icon">💳</span><span>Pembayaran</span></button>
-      <button class="nav-item" id="navProfile" onclick="showBottom('profile', this)"><span class="icon">👤</span><span>Profil</span></button>
+      <button type="button" class="nav-item active" id="navHome" onclick="showTab('home')"><span class="icon">🏠</span><span>Beranda</span></button>
+      <button type="button" class="nav-item" id="navOrders" onclick="showTab('orders')"><span class="icon">📄</span><span>Pesanan</span></button>
+      <button type="button" class="nav-item" id="navPayments" onclick="showTab('payments')"><span class="icon">💳</span><span>Pembayaran</span></button>
+      <button type="button" class="nav-item" id="navProfile" onclick="showTab('profile')"><span class="icon">👤</span><span>Profil</span></button>
     </div>
   </div>
-  <!-- Data 10 nasabah tetap diambil dari nasabah.js -->
-  <script src="nasabah.js"></script>
 
+  <div id="legalModal" class="modal-backdrop hidden" onclick="closeLegalModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="legalModalTitle" style="font-size:16px; font-weight:700;">Ketentuan Layanan</h3>
+        <button type="button" onclick="closeLegalModal()" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+      <p id="legalModalBody" style="font-size:13px; color:#475569; line-height:1.6; margin-bottom:16px;"></p>
+      <button type="button" class="primary-btn" onclick="closeLegalModal()">Saya Mengerti</button>
+    </div>
+  </div>
+  <script src="nasabah.js"></script>
   <script>
     let currentOTP = "";
     let otpExpiry = 0;
@@ -415,66 +266,54 @@ html, body {
       maximumFractionDigits: 0
     }).format(value);
 
-    function sendOTP() {
-      const phone = document.getElementById("phone").value.trim();
+    function normalisasiNomor(input) {
+      let bersih = String(input || "").replace(/\D/g, "");
+      if (bersih.startsWith("62")) bersih = "0" + bersih.slice(2);
+      else if (bersih.startsWith("8")) bersih = "0" + bersih;
+      return bersih;
+    }
 
+    function sendOTP() {
+      const phone = normalisasiNomor(document.getElementById("phone").value.trim());
       if (!phone) {
         alert("Silakan masukkan nomor ponsel terlebih dahulu.");
         return;
       }
-
       if (typeof customers === "undefined") {
-        alert("File nasabah.js tidak ditemukan di folder yang sama.");
+        alert("File nasabah.js gagal dimuat. Periksa baris 178 di nasabah.js.");
         return;
       }
-
       if (!customers[phone]) {
         alert("Nomor ponsel belum terdaftar.");
         return;
       }
-      
-      
+
       currentOTP = String(Math.floor(100000 + Math.random() * 900000));
       otpExpiry = Date.now() + 120000;
       otpUsed = false;
 
       document.getElementById("phoneSection").classList.add("hidden");
       document.getElementById("otpSection").classList.remove("hidden");
-
       document.getElementById("otpNotice").innerHTML =
         "<strong>Kode Verifikasi Keamanan</strong><br>" +
         "Kode OTP Anda: <strong style='font-size:17px; color:#1d4ed8;'>" + currentOTP + "</strong><br>" +
         "Berlaku 2 menit. Jangan bagikan kode ini kepada siapa pun.";
-
       document.getElementById("otpInput").value = "";
     }
-  
 
     function verifyOTP() {
       const enteredOTP = document.getElementById("otpInput").value.trim();
-
-      if (otpUsed) {
-        alert("Kode sudah digunakan. Silakan kirim ulang kode.");
-        return;
-      }
-
-      if (Date.now() > otpExpiry) {
-        alert("Kode OTP sudah kedaluwarsa.");
-        return;
-      }
-
-      if (enteredOTP !== currentOTP) {
-        alert("Kode OTP tidak sesuai.");
-        return;
-      }
+      if (otpUsed) { alert("Kode sudah digunakan. Silakan kirim ulang kode."); return; }
+      if (Date.now() > otpExpiry) { alert("Kode OTP sudah kedaluwarsa."); return; }
+      if (enteredOTP !== currentOTP) { alert("Kode OTP tidak sesuai."); return; }
 
       otpUsed = true;
-      const phone = document.getElementById("phone").value.trim();
-
+      const phone = normalisasiNomor(document.getElementById("phone").value.trim());
       isiDataNasabah(phone);
 
       document.getElementById("loginPage").classList.add("hidden");
       document.getElementById("appPage").classList.remove("hidden");
+      showTab("home");
     }
 
     function isiDataNasabah(phone) {
@@ -483,11 +322,11 @@ html, body {
 
       const tagihanRp = formatRupiah(data.tagihan);
       const pokokRp = formatRupiah(data.pencairan.nominalPokok);
+      const isLunas = (data.status === "LUNAS");
+      const limitBaruRp = formatRupiah(data.tagihan * 2);
 
       document.getElementById("userPhone").textContent = phone;
       document.getElementById("profilePhone").textContent = phone;
-
-      // Data Nasabah & Profil
       document.getElementById("custName").textContent = data.nama;
       document.getElementById("custNik").textContent = data.nik;
       document.getElementById("custAddress").textContent = data.alamat;
@@ -495,70 +334,42 @@ html, body {
       document.getElementById("profileNik").textContent = data.nik;
       document.getElementById("profileAddress").textContent = data.alamat;
 
-      // Tenor & Tagihan
       document.getElementById("heroTenor").textContent = data.tenor;
       document.getElementById("homeTenor").textContent = data.tenor;
       document.getElementById("orderTenor").textContent = data.tenor;
       document.getElementById("paymentTenor").textContent = data.tenor;
-      document.getElementById("homeBillAmount").textContent = tagihanRp;
       document.getElementById("homeBillDetail").textContent = tagihanRp;
       document.getElementById("orderAmount").textContent = tagihanRp;
       document.getElementById("paymentBillAmount").textContent = tagihanRp;
 
-      // Bukti Pencairan
       document.getElementById("disburseName").textContent = data.pencairan.nama;
       document.getElementById("disburseAccount").textContent = data.pencairan.rekening;
       document.getElementById("disburseAmount").textContent = pokokRp;
       document.getElementById("orderPokok").textContent = pokokRp;
 
       const logoEl = document.getElementById("disburseBankLogo");
-      if (logoEl && bankLogos[data.pencairan.bank]) {
+      if (logoEl && typeof bankLogos !== "undefined" && bankLogos[data.pencairan.bank]) {
         logoEl.src = bankLogos[data.pencairan.bank];
         logoEl.alt = data.pencairan.bank;
       }
-      // Tampilkan Foto KTP otomatis dari nasabah.js
+
       const docImg = document.getElementById("docPreviewImg");
-      const docPlaceholder = document.getElementById("docUploadPlaceholder");
-      const docStatus = document.getElementById("docUploadStatus");
+      if (docImg && data.fotoKtp) docImg.src = data.fotoKtp;
 
-      if (docImg && data.fotoKtp) {
-        docImg.src = data.fotoKtp;
-        docImg.style.display = "block";
-        if (docPlaceholder) docPlaceholder.style.display = "none";
-        if (docStatus) {
-          docStatus.textContent = "KTP TERVERIFIKASI";
-          docStatus.className = "status-pill success";
-        }
       const selfieImg = document.getElementById("foto-selfie");
-      if (selfieImg && data.fotoSelfie) {
-        selfieImg.src = data.fotoSelfie;
-      }
-      const isLunas = (data.status === "LUNAS");
-      const limitBaruRp = formatRupiah(data.tagihan * 2);
+      if (selfieImg && data.fotoSelfie) selfieImg.src = data.fotoSelfie;
 
-      const heroCard = document.querySelector(".hero-card");
-      const billEl = document.getElementById("homeBillAmount");
-      if (heroCard) {
-        const heroTitleEl = heroCard.querySelector("span, div");
-        if (heroTitleEl && heroTitleEl.id !== "homeBillAmount") {
-          heroTitleEl.textContent = isLunas ? "Limit Kredit Tersedia (Terkunci)" : "Total Tagihan Pelunasan";
-        }
-        const heroBtn = heroCard.querySelector("button");
-        if (heroBtn) {
-          heroBtn.textContent = isLunas ? "✓ Tagihan Telah Lunas" : "Bayar Tagihan Sekarang →";
-          heroBtn.style.background = isLunas ? "#16a34a" : "";
-        }
+      document.getElementById("heroBillLabel").textContent = isLunas ? "Limit Kredit Tersedia (Terkunci)" : "Total Tagihan Pelunasan";
+      document.getElementById("homeBillAmount").textContent = isLunas ? limitBaruRp : tagihanRp;
 
-      if (billEl) {
-        billEl.textContent = isLunas ? limitBaruRp : tagihanRp;
-      }
+      const statusBadge = document.getElementById("heroStatusBadge");
+      statusBadge.textContent = isLunas ? "SUDAH LUNAS" : "MENUNGGU PEMBAYARAN";
+      statusBadge.style.background = isLunas ? "#dcfce7" : "#fef3c7";
+      statusBadge.style.color = isLunas ? "#166534" : "#b45309";
 
-      const statusBadge = document.querySelector(".hero-card .status-pill");
-      if (statusBadge) {
-        statusBadge.textContent = isLunas ? "SUDAH LUNAS" : "MENUNGGU PEMBAYARAN";
-        statusBadge.style.background = isLunas ? "#dcfce7" : "#fef3c7";
-        statusBadge.style.color = isLunas ? "#166534" : "#b45309";
-      }
+      const heroBtn = document.getElementById("heroPayBtn");
+      heroBtn.textContent = isLunas ? "✓ Tagihan Telah Lunas" : "Bayar Tagihan Sekarang →";
+      heroBtn.style.background = isLunas ? "#16a34a" : "";
 
       document.querySelectorAll(".section-card .status-pill").forEach(function (pill) {
         const txt = pill.textContent.trim().toUpperCase();
@@ -567,99 +378,51 @@ html, body {
           pill.style.background = isLunas ? "#dcfce7" : "#dbeafe";
           pill.style.color = isLunas ? "#166534" : "#1d4ed8";
         }
-      };
+      });
     }
+
+    function showTab(tabName) {
+      ["home", "orders", "payments", "profile"].forEach(t => {
+        const el = document.getElementById(t + "Tab");
+        if (el) el.classList.toggle("hidden", t !== tabName);
+      });
+      const topMap = { home: "tabBtnHome", orders: "tabBtnOrders", payments: "tabBtnPayments" };
+      Object.keys(topMap).forEach(k => {
+        const btn = document.getElementById(topMap[k]);
+        if (btn) btn.classList.toggle("active", k === tabName);
+      });
+      const navMap = { home: "navHome", orders: "navOrders", payments: "navPayments", profile: "navProfile" };
+      Object.keys(navMap).forEach(k => {
+        const btn = document.getElementById(navMap[k]);
+        if (btn) btn.classList.toggle("active", k === tabName);
+      });
+    }
+
+    function goToPayment() { showTab("payments"); }
 
     function copyVA() {
       const va = document.getElementById("vaNumberText").textContent.replace(/\s+/g, "");
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(va);
+        navigator.clipboard.writeText(va).then(() => alert("Kode pembayaran berhasil disalin: " + va));
+      } else {
+        alert("Kode pembayaran: " + va);
       }
-      alert("Nomor Virtual Account berhasil disalin: " + va);
-    }
-
-    function showTab(tab, button) {
-      ["homeTab", "ordersTab", "paymentsTab", "profileTab"].forEach(id => {
-        document.getElementById(id).classList.add("hidden");
-      });
-      document.getElementById(tab + "Tab").classList.remove("hidden");
-
-      document.querySelectorAll(".menu-tabs .tab").forEach(btn => btn.classList.remove("active"));
-      if (button) button.classList.add("active");
-    }
-
-    function showBottom(tab, button) {
-      const topTabMap = { home: "tabBtnHome", orders: "tabBtnOrders", payments: "tabBtnPayments" };
-      showTab(tab, topTabMap[tab] ? document.getElementById(topTabMap[tab]) : null);
-
-      document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
-      if (button) button.classList.add("active");
-    }
-
-    function goToPayment() {
-      showBottom("payments", document.getElementById("navPayments"));
     }
 
     function logout() {
       document.getElementById("appPage").classList.add("hidden");
       document.getElementById("loginPage").classList.remove("hidden");
-      document.getElementById("phoneSection").classList.remove("hidden");
       document.getElementById("otpSection").classList.add("hidden");
+      document.getElementById("phoneSection").classList.remove("hidden");
       document.getElementById("phone").value = "";
       document.getElementById("otpInput").value = "";
     }
-        function previewIdentityDoc(event) {
-      const file = event.target.files[0];
-      if (!file) return;
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const previewImg = document.getElementById("docPreviewImg");
-        const placeholder = document.getElementById("docUploadPlaceholder");
-        const statusPill = document.getElementById("docUploadStatus");
-
-        previewImg.src = e.target.result;
-        previewImg.style.display = "block";
-        placeholder.style.display = "none";
-
-        statusPill.textContent = "KTP TERLAMPIR";
-        statusPill.className = "status-pill success";
-      };
-      reader.readAsDataURL(file);
-    }
-    
-  </script>
-  <!-- JENDELA POP-UP KETENTUAN LAYANAN & PRIVASI -->
-  <div id="legalModal" class="hidden" onclick="if(event.target===this) closeLegalModal()" style="position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:999; display:flex; align-items:flex-end; justify-content:center;">
-    <div style="background:#fff; width:100%; max-width:480px; border-top-left-radius:22px; border-top-right-radius:22px; padding:22px 20px 28px; max-height:78vh; overflow-y:auto; box-shadow:0 -8px 25px rgba(0,0,0,0.18);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #f1f5f9; padding-bottom:10px;">
-        <h3 id="legalTitle" style="font-size:17px; font-weight:800; color:#0f172a;">Ketentuan Layanan</h3>
-        <button type="button" onclick="closeLegalModal()" style="background:#f1f5f9; border:none; width:32px; height:32px; border-radius:99px; font-weight:700; color:#475569; cursor:pointer;">✕</button>
-      </div>
-      <div id="legalBody" style="font-size:13.5px; color:#334155; line-height:1.65;"></div>
-      <button type="button" onclick="closeLegalModal()" class="primary-btn" style="margin-top:18px; padding:13px;">Saya Mengerti</button>
-    </div>
-  </div>
-
-  <script>
     function openLegalModal(type) {
-      const titleEl = document.getElementById("legalTitle");
-      const bodyEl = document.getElementById("legalBody");
-
-      if (type === "terms") {
-        titleEl.textContent = "Ketentuan Layanan Saku Pinjam";
-        bodyEl.innerHTML =
-          "<p style='margin-bottom:10px;'><strong>1. Akses Akun:</strong> Layanan hanya dapat diakses menggunakan nomor ponsel terdaftar yang telah diverifikasi melalui kode keamanan OTP.</p>" +
-          "<p style='margin-bottom:10px;'><strong>2. Kewajiban Pembayaran:</strong> Pengguna wajib menyelesaikan pembayaran tagihan sesuai nominal dan tenor yang tertera pada rincian kontrak melalui Virtual Account.</p>" +
-          "<p><strong>3. Transparansi Pencairan:</strong> Rincian pencairan menampilkan nama penerima, bank tujuan, nomor rekening, dan nominal pokok secara jelas.</p>";
-      } else {
-        titleEl.textContent = "Kebijakan Privasi Pengguna";
-        bodyEl.innerHTML =
-          "<p style='margin-bottom:10px;'><strong>1. Perlindungan Data:</strong> Saku Pinjam menjaga kerahasiaan data pribadi pengguna meliputi nama lengkap, NIK, alamat domisili, serta informasi rekening bank.</p>" +
-          "<p style='margin-bottom:10px;'><strong>2. Tujuan Penggunaan:</strong> Data hanya diproses untuk keperluan verifikasi akun, pencairan dana, dan pencatatan status pelunasan tagihan.</p>" +
-          "<p><strong>3. Keamanan OTP:</strong> Kode OTP bersifat rahasia dan tidak boleh dibagikan kepada pihak mana pun.</p>";
-      }
-
+      document.getElementById("legalModalTitle").textContent = type === "privacy" ? "Kebijakan Privasi" : "Ketentuan Layanan";
+      document.getElementById("legalModalBody").textContent = type === "privacy"
+        ? "Data simulasi nasabah hanya digunakan untuk menampilkan rincian kontrak, status pembayaran, dan bukti pencairan."
+        : "Antarmuka ini merupakan simulasi layanan keuangan Saku Pinjam.";
       document.getElementById("legalModal").classList.remove("hidden");
     }
 
@@ -667,6 +430,5 @@ html, body {
       document.getElementById("legalModal").classList.add("hidden");
     }
   </script>
-
 </body>
 </html>
