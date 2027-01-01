@@ -57,35 +57,20 @@
     .nav-item { flex: 1; background: none; border: none; font-size: 11px; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .nav-item .icon { font-size: 19px; }
     .nav-item.active { color: #2563eb; font-weight: 700; }
-      .loading-screen {
-      position: fixed;
-      inset: 0;
-      background: rgba(248, 250, 252, 0.96);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      text-align: center;
-      padding: 24px;
-    }
-    .spinner {
-      width: 44px;
-      height: 44px;
-      border: 4px solid #dbeafe;
-      border-top-color: #2563eb;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin-bottom: 16px;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    .loading-screen { position: fixed; inset: 0; background: rgba(248, 250, 252, 0.96); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 200; text-align: center; padding: 24px; }
+    .spinner { width: 44px; height: 44px; border: 4px solid #dbeafe; border-top-color: #2563eb; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
     .modal-card { background: #fff; width: 100%; max-width: 440px; border-radius: 18px; padding: 20px; }
   </style>
 </head>
 <body>
+  <div id="loadingScreen" class="loading-screen hidden">
+    <div class="spinner"></div>
+    <h3 style="font-size:17px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Memuat Data Akun...</h3>
+    <p style="font-size:13px; color:#64748b;">Menyiapkan rincian kontrak &amp; bukti pencairan Anda.</p>
+  </div>
+
   <div class="login-wrapper" id="loginPage">
     <div class="login-hero">
       <h1>
@@ -134,7 +119,6 @@
       Saku Pinjam.
     </div>
   </div>
-
   <div id="appPage" class="hidden">
     <div class="app-shell">
       <div class="header-bg">
@@ -169,6 +153,7 @@
           <button type="button" class="tab" id="tabBtnOrders" onclick="showTab('orders')">Pesanan</button>
           <button type="button" class="tab" id="tabBtnPayments" onclick="showTab('payments')">Pembayaran</button>
         </div>
+
         <div id="homeTab">
           <div class="section-card">
             <div class="section-title"><span>Rincian Pinjaman</span><span class="status-pill blue">AKTIF</span></div>
@@ -213,7 +198,6 @@
             </div>
           </div>
         </div>
-
         <div id="ordersTab" class="hidden">
           <div class="section-card">
             <div class="section-title"><span>Riwayat Pengajuan</span><span class="status-pill blue">BERJALAN</span></div>
@@ -304,7 +288,7 @@
         return;
       }
       if (typeof customers === "undefined") {
-        alert("File nasabah.js gagal dimuat. Periksa baris 178 di nasabah.js.");
+        alert("File nasabah.js gagal dimuat. Periksa apakah ada tanda koma/kurung yang salah di nasabah.js.");
         return;
       }
       if (!customers[phone]) {
@@ -325,7 +309,7 @@
       document.getElementById("otpInput").value = "";
     }
 
-        function verifyOTP() {
+    function verifyOTP() {
       const enteredOTP = document.getElementById("otpInput").value.trim();
       if (otpUsed) { alert("Kode sudah digunakan. Silakan kirim ulang kode."); return; }
       if (Date.now() > otpExpiry) { alert("Kode OTP sudah kedaluwarsa."); return; }
