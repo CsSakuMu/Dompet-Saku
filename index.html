@@ -468,6 +468,16 @@ iframe#nl-badge-frame, #nl-badge-frame { display: none !important; visibility: h
   </div>
   <!-- Data 10 nasabah tetap diambil dari nasabah.js -->
   <script src="nasabah.js"></script>
+        <script src="nasabah.js"></script>
+  <script>
+    window.onerror = function(pesan, sumber, baris) {
+      alert("ERROR DITEMUKAN:\n" + pesan + "\nDi baris: " + baris);
+    };
+
+    let currentOTP = "";
+    let otpExpiry = 0;
+    let otpUsed = false;
+
 
   <script>
     let currentOTP = "";
