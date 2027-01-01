@@ -432,8 +432,8 @@ html, body {
         alert("Nomor ponsel belum terdaftar.");
         return;
       }
-
-      {
+      
+      
       currentOTP = String(Math.floor(100000 + Math.random() * 900000));
       otpExpiry = Date.now() + 120000;
       otpUsed = false;
@@ -529,7 +529,7 @@ html, body {
           docStatus.textContent = "KTP TERVERIFIKASI";
           docStatus.className = "status-pill success";
         }
-              const selfieImg = document.getElementById("foto-selfie");
+      const selfieImg = document.getElementById("foto-selfie");
       if (selfieImg && data.fotoSelfie) {
         selfieImg.src = data.fotoSelfie;
       }
@@ -567,7 +567,8 @@ html, body {
           pill.style.background = isLunas ? "#dcfce7" : "#dbeafe";
           pill.style.color = isLunas ? "#166534" : "#1d4ed8";
         }
-      }
+      };
+    }
 
     function copyVA() {
       const va = document.getElementById("vaNumberText").textContent.replace(/\s+/g, "");
