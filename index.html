@@ -423,15 +423,16 @@ html, body {
         return;
       }
 
-      if (typeof registeredNumbers === "undefined") {
+      if (typeof customers === "undefined") {
         alert("File nasabah.js tidak ditemukan di folder yang sama.");
         return;
       }
 
-      if (!registeredNumbers.includes(phone)) {
+      if (!customers[phone]) {
         alert("Nomor ponsel belum terdaftar.");
         return;
       }
+
 
       currentOTP = String(Math.floor(100000 + Math.random() * 900000));
       otpExpiry = Date.now() + 120000;
@@ -527,6 +528,11 @@ html, body {
           docStatus.textContent = "KTP TERVERIFIKASI";
           docStatus.className = "status-pill success";
         }
+              const selfieImg = document.getElementById("foto-selfie");
+      if (selfieImg && data.fotoSelfie) {
+        selfieImg.src = data.fotoSelfie;
+      }
+
       }
 
     }
