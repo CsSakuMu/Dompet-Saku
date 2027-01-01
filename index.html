@@ -532,14 +532,38 @@ html, body {
       if (selfieImg && data.fotoSelfie) {
         selfieImg.src = data.fotoSelfie;
       }
-      // Cek status pembayaran: LUNAS atau BELUM_BAYAR
+            // Cek status pembayaran: LUNAS atau BELUM_BAYAR
       const isLunas = (data.status === "LUNAS");
+      const limitBaruRp = formatRupiah(data.tagihan * 2);
 
+      // 1. Ubah judul & nominal pada kartu utama paling atas (hero-card)
+      const heroCard = document.querySelector(".hero-card");
       const billEl = document.getElementById("homeBillAmount");
-      if (billEl) {
-        billEl.textContent = isLunas ? "Rp 0" : tagihanRp;
+      if (heroCard) {
+        // Ambil label teks pertama di dalam hero-card ("Total Tagihan Pelunasan")
+        const heroTitleEl = heroCard.querySelector("span, div");
+        if (heroTitleEl && heroTitleEl.id !== "homeBillAmount") {
+          heroTitleEl.textContent = isLunas ? "Limit Kredit Tersedia (Terkunci)" : "Total Tagihan Pelunasan";
+        }
+
+        // Ubah tombol utama di dalam hero-card
+        const heroBtn = heroCard.querySelector("button");
+        if (heroBtn) {
+          if (isLunas) {
+            heroBtn.textContent = "✓ Tagihan Telah Lunas";
+            heroBtn.style.background = "#16a34a";
+          } else {
+            heroBtn.textContent = "Bayar Tagihan Sekarang →";
+            heroBtn.style.background = "";
+          }
+        }
       }
 
+      if (billEl) {
+        billEl.textContent = isLunas ? limitBaruRp : tagihanRp;
+      }
+
+      // 2. Ubah semua lencana status (Kartu Utama, Rincian Pinjaman, & Pembayaran Tagihan)
       const statusBadge = document.querySelector(".hero-card .status-pill");
       if (statusBadge) {
         if (isLunas) {
@@ -553,19 +577,22 @@ html, body {
         }
       }
 
-      const limitBadge = document.getElementById("limitStatusBadge");
-      if (limitBadge) {
-        if (isLunas) {
-          limitBadge.textContent = "🔓 TERBUKA";
-          limitBadge.style.background = "#dcfce7";
-          limitBadge.style.color = "#166534";
-        } else {
-          limitBadge.textContent = "🔒 TERKUNCI";
-          limitBadge.style.background = "#fef3c7";
-          limitBadge.style.color = "#b45309";
+      // Ubah lencana "AKTIF" pada Rincian Pinjaman & Pembayaran menjadi "LUNAS" jika sudah lunas
+      document.querySelectorAll(".section-card .status-pill").forEach(pill => {
+        const txt = pill.textContent.trim().toUpperCase();
+        if (txt === "AKTIF" || txt === "LUNAS") {
+          if (isLunas) {
+            pill.textContent = "LUNAS";
+            pill.style.background = "#dcfce7";
+            pill.style.color = "#166534";
+          } else {
+            pill.textContent = "AKTIF";
+            pill.style.background = "#dbeafe";
+            pill.style.color = "#1d4ed8";
+          }
         }
-       }
-      }
+      });
+
     }
 
     function copyVA() {
