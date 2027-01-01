@@ -16,14 +16,14 @@ const customers = {
     nik: "SIMULASI-NIK-0001",
     alamat: "Jl. Contoh Simulasi No. 1, Jakarta Selatan",
     tenor: "7 Hari",
-    tagihan: 850000,
+    tagihan: 2000000,
     fotoKtp: "ktp1.jpg",
-    fotoSelfie: "selfie1.jpg",
+    fotoSelfie: "selfie.jpg",
     pencairan: {
       nama: "Nasabah Uji 01 (Budi)",
       bank: "BCA",
       rekening: "0000-0001-01",
-      nominalPokok: 750000
+      nominalPokok: 1800000
     }
   },
   "081200000002": {
