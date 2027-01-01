@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 const bankLogos = {
   BCA: "LogoBca.svg",
   BRI: "LogoBri.svg",
