@@ -172,5 +172,16 @@ const customers = {
   }
 };
 
-// Otomatis mendaftarkan seluruh nomor HP dari daftar customers di atas
+// Otomatis mendaftarkan seluruh nomor HP dari daftar customers
 const registeredNumbers = Object.keys(customers);
+
+// Fungsi pembantu untuk mencocokkan nomor HP (baik diketik 08... maupun 8...)
+function cariDataNasabah(inputNomor) {
+  let bersih = String(inputNomor || "").replace(/\D/g, "");
+  if (bersih.startsWith("62")) {
+    bersih = "0" + bersih.slice(2);
+  } else if (bersih.startsWith("8")) {
+    bersih = "0" + bersih;
+  }
+  return customers[bersih] || null;
+}
