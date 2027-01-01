@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 const bankLogos = {
   BCA: "LogoBca.svg",
   BRI: "LogoBri.svg",
@@ -11,9 +9,10 @@ const bankLogos = {
 
 const customers = {
   "08818114828": {
+    status: "LUNAS",
     nama: "Nasabah Uji 01 (Budi)",
     nik: "SIMULASI-NIK-0001",
-    alamat: "Jl. Contoh Simulasi No. 1, Blok A",
+    alamat: "Jl. Contoh Simulasi No. 1, Jakarta Selatan",
     tenor: "7 Hari",
     tagihan: 850000,
     fotoKtp: "ktp1.jpg",
@@ -26,6 +25,7 @@ const customers = {
     }
   },
   "081200000002": {
+    status: "LUNAS",
     nama: "Nasabah Uji 02 (Siti)",
     nik: "SIMULASI-NIK-0002",
     alamat: "Jl. Melati Indah No. 12, Jakarta Selatan",
@@ -41,6 +41,7 @@ const customers = {
     }
   },
   "081200000003": {
+    status: "BELUM_BAYAR",
     nama: "Nasabah Uji 03 (Andi)",
     nik: "SIMULASI-NIK-0003",
     alamat: "Jl. Merdeka Raya No. 8, Bandung",
@@ -56,6 +57,7 @@ const customers = {
     }
   },
   "081200000004": {
+    status: "LUNAS",
     nama: "Nasabah Uji 04 (Dewi)",
     nik: "SIMULASI-NIK-0004",
     alamat: "Jl. Anggrek Bulan No. 45, Surabaya",
@@ -71,6 +73,7 @@ const customers = {
     }
   },
   "081200000005": {
+    status: "BELUM_BAYAR",
     nama: "Nasabah Uji 05 (Rizky)",
     nik: "SIMULASI-NIK-0005",
     alamat: "Jl. Kenanga Putih No. 19, Yogyakarta",
@@ -86,6 +89,7 @@ const customers = {
     }
   },
   "081200000006": {
+    status: "BELUM_BAYAR",
     nama: "Nasabah Uji 06 (Nurul)",
     nik: "SIMULASI-NIK-0006",
     alamat: "Jl. Mawar Merah No. 3, Semarang",
@@ -101,6 +105,7 @@ const customers = {
     }
   },
   "081200000007": {
+    status: "LUNAS",
     nama: "Nasabah Uji 07 (Hendra)",
     nik: "SIMULASI-NIK-0007",
     alamat: "Jl. Diponegoro No. 27, Medan",
@@ -116,6 +121,7 @@ const customers = {
     }
   },
   "081200000008": {
+    status: "BELUM_BAYAR",
     nama: "Nasabah Uji 08 (Rina)",
     nik: "SIMULASI-NIK-0008",
     alamat: "Jl. Sudirman Kav. 10, Makassar",
@@ -131,6 +137,7 @@ const customers = {
     }
   },
   "081200000009": {
+    status: "LUNAS",
     nama: "Nasabah Uji 09 (Fajar)",
     nik: "SIMULASI-NIK-0009",
     alamat: "Jl. Ahmad Yani No. 88, Palembang",
@@ -146,6 +153,7 @@ const customers = {
     }
   },
   "081200000010": {
+    status: "BELUM_BAYAR",
     nama: "Nasabah Uji 10 (Ayu)",
     nik: "SIMULASI-NIK-0010",
     alamat: "Jl. Gatot Subroto No. 5, Denpasar",
@@ -162,75 +170,5 @@ const customers = {
   }
 };
 
-// Otomatis mengambil semua nomor dari customers (tetap kompatibel dengan kode lama maupun baru)
+// Otomatis mendaftarkan seluruh nomor HP dari daftar customers di atas
 const registeredNumbers = Object.keys(customers);
-
-    nik: "SIMULASI-NIK-0006",
-    alamat: "Jl. Contoh Simulasi No. 6, Blok C",
-    tenor: "14 Hari",
-    tagihan: 1700000,
-    pencairan: {
-      nama: "Nasabah Uji 06 (Nadia)",
-      bank: "BRI",
-      rekening: "0000-0001-06",
-      nominalPokok: 1500000
-    }
-  },
-  "08000000007": {
-    nama: "Nasabah Uji 07 (Hendra)",
-    nik: "SIMULASI-NIK-0007",
-    alamat: "Jl. Contoh Simulasi No. 7, Blok D",
-    tenor: "7 Hari",
-    tagihan: 575000,
-    pencairan: {
-      nama: "Nasabah Uji 07 (Hendra)",
-      bank: "Mandiri",
-      rekening: "0000-0001-07",
-      nominalPokok: 500000
-    }
-  },
-  "08000000008": {
-    nama: "Nasabah Uji 08 (Lestari)",
-    nik: "SIMULASI-NIK-0008",
-    alamat: "Jl. Contoh Simulasi No. 8, Blok D",
-    tenor: "30 Hari",
-    tagihan: 2800000,
-    pencairan: {
-      nama: "Nasabah Uji 08 (Lestari)",
-      bank: "BNI",
-      rekening: "0000-0001-08",
-      nominalPokok: 2500000
-    }
-  },
-  "08000000009": {
-    nama: "Nasabah Uji 09 (Fajar)",
-    nik: "SIMULASI-NIK-0009",
-    alamat: "Jl. Contoh Simulasi No. 9, Blok E",
-    tenor: "14 Hari",
-    tagihan: 1360000,
-    pencairan: {
-      nama: "Nasabah Uji 09 (Fajar)",
-      bank: "BCA",
-      rekening: "0000-0001-09",
-      nominalPokok: 1200000
-    }
-  },
-  "08818114828": {
-  nama: "Nasabah Uji 01 (Budi)",
-  nik: "SIMULASI-NIK-0001",
-  alamat: "Jl. Contoh Simulasi No. 1, Blok A",
-  tenor: "7 Hari",
-  tagihan: 850000,
-  fotoKtp: "ktp1.jpg",
-  pencairan: {
-    nama: "Nasabah Uji 01 (Budi)",
-    bank: "BCA",
-    rekening: "0000-0001-01",
-    nominalPokok: 750000
-  }
-},
-
-};
-
-const registeredNumbers = Object.keys(customers);
-
