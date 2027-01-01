@@ -511,10 +511,11 @@ iframe#nl-badge-frame, #nl-badge-frame { display: none !important; visibility: h
         "Berlaku 2 menit. Jangan bagikan kode ini kepada siapa pun.";
 
       document.getElementById("otpInput").value = "";
-    
+    }
 
     function verifyOTP() {
-      const enteredOTP = document.getElementById("otpInput").value.trim();
+      document.getElementById("otpInput").value = "";
+
 
       if (otpUsed) {
         alert("Kode sudah digunakan. Silakan kirim ulang kode.");
