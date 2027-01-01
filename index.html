@@ -52,7 +52,8 @@
     .copy-btn { background: #b91c1c; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .benefit-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 13px; border-radius: 12px; font-size: 12.5px; color: #1e40af; line-height: 1.55; margin-top: 12px; }
     .bank-badge { display: inline-flex; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 8px; }
-    .logout-btn { width: 100%; padding: 14px; background: #fee2e2; color: #dc2626; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; margin-top: 12px; cursor: pointer; }
+    .action-list-btn { width: 100%; padding: 13px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 13.5px; font-weight: 600; color: #1e293b; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; cursor: pointer; }
+    .logout-btn { width: 100%; padding: 14px; background: #fee2e2; color: #dc2626; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; margin-top: 6px; cursor: pointer; }
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; padding: 8px 0 10px; z-index: 50; }
     .nav-item { flex: 1; background: none; border: none; font-size: 11px; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .nav-item .icon { font-size: 19px; }
@@ -66,6 +67,7 @@
   </style>
 </head>
 <body>
+
   <div id="loadingScreen" class="loading-screen hidden">
     <div class="spinner"></div>
     <h3 style="font-size:17px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Memuat Data Akun...</h3>
@@ -104,7 +106,7 @@
         <div class="otp-box" id="otpNotice"></div>
         <label for="otpInput">Kode Keamanan (6 Digit)</label>
         <input id="otpInput" class="otp-field" type="text" inputmode="numeric" maxlength="6" placeholder="••••••" />
-        <button type="button" class="primary-btn" onclick="verifyOTP()">Verifikasi & Masuk</button>
+        <button type="button" class="primary-btn" onclick="verifyOTP()">Verifikasi &amp; Masuk</button>
         <p style="text-align:center; margin-top:16px;">
           <button type="button" class="small-btn" onclick="sendOTP()">Kirim Ulang Kode OTP</button>
         </p>
@@ -141,12 +143,12 @@
       <div class="main-content">
         <div class="hero-bill-card">
           <div class="bill-header">
-            <span class="bill-label" id="heroBillLabel">Total Tagihan Pelunasan</span>
-            <span class="status-pill" id="heroStatusBadge">MENUNGGU PEMBAYARAN</span>
+            <span class="bill-label">Limit Kredit Tersedia</span>
+            <span class="status-pill" id="heroLimitBadge">🔒 TERKUNCI</span>
           </div>
-          <div class="hero-amount" id="homeBillAmount">Rp0</div>
-          <div class="bill-subinfo">🗓️ Tenor aktif: <strong id="heroTenor">-</strong></div>
-          <button type="button" class="pay-now-btn" id="heroPayBtn" onclick="goToPayment()">Bayar Tagihan Sekarang →</button>
+          <div class="hero-amount" id="homeLimitAmount">Rp0</div>
+          <div class="bill-subinfo" id="heroLimitSub">Lunasi tagihan aktif sebesar <strong>Rp0</strong> untuk membuka limit ini.</div>
+          <button type="button" class="pay-now-btn" id="heroActionBtn" onclick="goToPayment()">Selesaikan Tagihan untuk Buka Limit →</button>
         </div>
 
         <div class="menu-tabs">
@@ -157,14 +159,24 @@
 
         <div id="homeTab">
           <div class="section-card">
-            <div class="section-title"><span>Rincian Pinjaman</span><span class="status-pill blue">AKTIF</span></div>
+            <div class="section-title"><span>Status Pinjaman Berjalan</span><span class="status-pill blue">AKTIF</span></div>
             <div class="detail-row"><span>Nomor kontrak</span><span>SP-2027-8841</span></div>
-            <div class="detail-row"><span>Tenor pinjaman</span><strong id="homeTenor">-</strong></div>
+            <div class="detail-row"><span>Tenor aktif</span><strong id="homeTenor">-</strong></div>
             <div class="detail-row"><span>Total tagihan</span><strong id="homeBillDetail">Rp0</strong></div>
-            <div class="benefit-box">
-              <strong>✨ Manfaat Pembayaran Tepat Waktu:</strong><br>
-              Melunasi tagihan sebelum jatuh tempo menjaga skor kredit Anda tetap baik dan langsung membuka akses pengajuan limit berikutnya.
+            <div class="benefit-box" id="homeBenefitBox">
+              <strong>🔒 Informasi Limit Kredit:</strong><br>
+              Limit pinjaman berikutnya sudah dialokasikan untuk akun Anda dan akan otomatis terbuka setelah tagihan berjalan dilunasi.
             </div>
+          </div>
+        </div>
+
+        <div id="ordersTab" class="hidden">
+          <div class="section-card">
+            <div class="section-title"><span>Riwayat Pengajuan</span><span class="status-pill blue">BERJALAN</span></div>
+            <div class="detail-row"><span>Produk</span><span>Pinjaman Tunai Saku Pinjam</span></div>
+            <div class="detail-row"><span>Tenor</span><strong id="orderTenor">-</strong></div>
+            <div class="detail-row"><span>Dana cair (pokok)</span><strong id="orderPokok">Rp0</strong></div>
+            <div class="detail-row"><span>Total pelunasan</span><strong id="orderAmount">Rp0</strong></div>
           </div>
 
           <div class="section-card">
@@ -177,38 +189,7 @@
             <div class="detail-row"><span>Nomor rekening</span><strong id="disburseAccount">-</strong></div>
             <div class="detail-row"><span>Nominal yang diterima (pokok)</span><strong id="disburseAmount" style="color:#1d4ed8; font-size:16px;">Rp0</strong></div>
           </div>
-
-          <div class="section-card">
-            <div class="section-title">Data Nasabah</div>
-            <div class="detail-row"><span>Nama lengkap</span><strong id="custName">-</strong></div>
-            <div class="detail-row"><span>NIK</span><span id="custNik">-</span></div>
-            <div class="detail-row"><span>Alamat domisili</span><span id="custAddress" style="text-align:right; max-width:60%;">-</span></div>
-          </div>
-
-          <div class="section-card">
-            <div class="section-title"><span>Dokumen Identitas</span><span class="status-pill success">TERVERIFIKASI</span></div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#f8fafc; text-align:center;">
-                <div style="font-size:11.5px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Foto KTP</div>
-                <img id="docPreviewImg" src="ktp1.jpg" alt="KTP" style="width:100%; height:115px; object-fit:cover; border-radius:8px; display:block;" />
-              </div>
-              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#f8fafc; text-align:center;">
-                <div style="font-size:11.5px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Foto Selfie</div>
-                <img id="foto-selfie" src="selfie1.jpg" alt="Selfie" style="width:100%; height:115px; object-fit:cover; border-radius:8px; display:block;" />
-              </div>
-            </div>
-          </div>
         </div>
-        <div id="ordersTab" class="hidden">
-          <div class="section-card">
-            <div class="section-title"><span>Riwayat Pengajuan</span><span class="status-pill blue">BERJALAN</span></div>
-            <div class="detail-row"><span>Produk</span><span>Pinjaman Tunai Saku Pinjam</span></div>
-            <div class="detail-row"><span>Tenor</span><strong id="orderTenor">-</strong></div>
-            <div class="detail-row"><span>Dana cair (pokok)</span><strong id="orderPokok">Rp0</strong></div>
-            <div class="detail-row"><span>Total pelunasan</span><strong id="orderAmount">Rp0</strong></div>
-          </div>
-        </div>
-
         <div id="paymentsTab" class="hidden">
           <div class="section-card">
             <div class="section-title"><span>Pembayaran Tagihan</span><span class="status-pill">AKTIF</span></div>
@@ -234,11 +215,37 @@
 
         <div id="profileTab" class="hidden">
           <div class="section-card">
-            <div class="section-title">Profil Akun</div>
-            <div class="detail-row"><span>Nama</span><strong id="profileName">-</strong></div>
-            <div class="detail-row"><span>NIK</span><span id="profileNik">-</span></div>
+            <div class="section-title">Data Nasabah</div>
+            <div class="detail-row"><span>Nama lengkap</span><strong id="custName">-</strong></div>
+            <div class="detail-row"><span>NIK</span><span id="custNik">-</span></div>
             <div class="detail-row"><span>Nomor ponsel</span><span id="profilePhone">-</span></div>
-            <div class="detail-row"><span>Alamat</span><span id="profileAddress" style="text-align:right; max-width:62%;">-</span></div>
+            <div class="detail-row"><span>Alamat domisili</span><span id="custAddress" style="text-align:right; max-width:60%;">-</span></div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title"><span>Dokumen Identitas</span><span class="status-pill success">TERVERIFIKASI</span></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#f8fafc; text-align:center;">
+                <div style="font-size:11.5px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Foto KTP</div>
+                <img id="docPreviewImg" src="ktp1.jpg" alt="KTP" style="width:100%; height:115px; object-fit:cover; border-radius:8px; display:block;" />
+              </div>
+              <div style="border:1px solid #e2e8f0; border-radius:12px; padding:8px; background:#f8fafc; text-align:center;">
+                <div style="font-size:11.5px; font-weight:700; color:#1e3a8a; margin-bottom:6px;">Foto Selfie</div>
+                <img id="foto-selfie" src="selfie1.jpg" alt="Selfie" style="width:100%; height:115px; object-fit:cover; border-radius:8px; display:block;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-title">Bantuan &amp; Informasi</div>
+            <button type="button" class="action-list-btn" onclick="openLegalModal('terms')">
+              <span>📄 Ketentuan Layanan</span>
+              <span style="color:#64748b; font-weight:800;">›</span>
+            </button>
+            <button type="button" class="action-list-btn" onclick="openLegalModal('complaint')">
+              <span>🎧 Kontak Pengaduan</span>
+              <span style="color:#64748b; font-weight:800;">›</span>
+            </button>
             <button type="button" class="logout-btn" onclick="logout()">Keluar dari Akun</button>
           </div>
         </div>
@@ -289,7 +296,7 @@
         return;
       }
       if (typeof customers === "undefined") {
-        alert("File nasabah.js gagal dimuat. Periksa apakah ada tanda koma/kurung yang salah di nasabah.js.");
+        alert("File nasabah.js gagal dimuat. Periksa sintaks di nasabah.js.");
         return;
       }
       if (!customers[phone]) {
@@ -337,29 +344,47 @@
       const tagihanRp = formatRupiah(data.tagihan);
       const pokokRp = formatRupiah(data.pencairan.nominalPokok);
       const isLunas = (data.status === "LUNAS");
-      const limitBaruRp = formatRupiah(data.tagihan * 2);
+      const limitTersediaRp = formatRupiah(data.tagihan * 2);
 
       document.getElementById("userPhone").textContent = phone;
       document.getElementById("profilePhone").textContent = phone;
       document.getElementById("custName").textContent = data.nama;
       document.getElementById("custNik").textContent = data.nik;
       document.getElementById("custAddress").textContent = data.alamat;
-      document.getElementById("profileName").textContent = data.nama;
-      document.getElementById("profileNik").textContent = data.nik;
-      document.getElementById("profileAddress").textContent = data.alamat;
 
-      document.getElementById("heroTenor").textContent = data.tenor;
+      document.getElementById("homeLimitAmount").textContent = limitTersediaRp;
       document.getElementById("homeTenor").textContent = data.tenor;
-      document.getElementById("orderTenor").textContent = data.tenor;
-      document.getElementById("paymentTenor").textContent = data.tenor;
       document.getElementById("homeBillDetail").textContent = tagihanRp;
-      document.getElementById("orderAmount").textContent = tagihanRp;
-      document.getElementById("paymentBillAmount").textContent = tagihanRp;
 
+      const limitBadge = document.getElementById("heroLimitBadge");
+      const limitSub = document.getElementById("heroLimitSub");
+      const heroBtn = document.getElementById("heroActionBtn");
+      const benefitBox = document.getElementById("homeBenefitBox");
+
+      if (isLunas) {
+        limitBadge.textContent = "✓ TERSEDIA";
+        limitBadge.style.background = "#dcfce7";
+        limitBadge.style.color = "#166534";
+        limitSub.innerHTML = "Selamat! Skor kredit Anda baik dan limit siap diajukan kembali.";
+        heroBtn.textContent = "✓ Tagihan Lunas • Limit Terbuka";
+        heroBtn.style.background = "#16a34a";
+        benefitBox.innerHTML = "<strong>✨ Limit Kredit Aktif:</strong><br>Terima kasih telah melunasi tagihan tepat waktu. Limit baru Anda kini sudah terbuka.";
+      } else {
+        limitBadge.textContent = "🔒 TERKUNCI";
+        limitBadge.style.background = "#fef3c7";
+        limitBadge.style.color = "#b45309";
+        limitSub.innerHTML = "Lunasi tagihan aktif sebesar <strong>" + tagihanRp + "</strong> untuk membuka limit ini.";
+        heroBtn.textContent = "Bayar Tagihan untuk Buka Limit →";
+        heroBtn.style.background = "";
+        benefitBox.innerHTML = "<strong>🔒 Informasi Limit Kredit:</strong><br>Limit pinjaman berikutnya sudah dialokasikan untuk akun Anda dan akan otomatis terbuka setelah tagihan berjalan dilunasi.";
+      }
+
+      document.getElementById("orderTenor").textContent = data.tenor;
+      document.getElementById("orderPokok").textContent = pokokRp;
+      document.getElementById("orderAmount").textContent = tagihanRp;
       document.getElementById("disburseName").textContent = data.pencairan.nama;
       document.getElementById("disburseAccount").textContent = data.pencairan.rekening;
       document.getElementById("disburseAmount").textContent = pokokRp;
-      document.getElementById("orderPokok").textContent = pokokRp;
 
       const logoEl = document.getElementById("disburseBankLogo");
       if (logoEl && typeof bankLogos !== "undefined" && bankLogos[data.pencairan.bank]) {
@@ -367,23 +392,14 @@
         logoEl.alt = data.pencairan.bank;
       }
 
+      document.getElementById("paymentBillAmount").textContent = tagihanRp;
+      document.getElementById("paymentTenor").textContent = data.tenor;
+
       const docImg = document.getElementById("docPreviewImg");
       if (docImg && data.fotoKtp) docImg.src = data.fotoKtp;
 
       const selfieImg = document.getElementById("foto-selfie");
       if (selfieImg && data.fotoSelfie) selfieImg.src = data.fotoSelfie;
-
-      document.getElementById("heroBillLabel").textContent = isLunas ? "Limit Kredit Tersedia (Terkunci)" : "Total Tagihan Pelunasan";
-      document.getElementById("homeBillAmount").textContent = isLunas ? limitBaruRp : tagihanRp;
-
-      const statusBadge = document.getElementById("heroStatusBadge");
-      statusBadge.textContent = isLunas ? "SUDAH LUNAS" : "MENUNGGU PEMBAYARAN";
-      statusBadge.style.background = isLunas ? "#dcfce7" : "#fef3c7";
-      statusBadge.style.color = isLunas ? "#166534" : "#b45309";
-
-      const heroBtn = document.getElementById("heroPayBtn");
-      heroBtn.textContent = isLunas ? "✓ Tagihan Telah Lunas" : "Bayar Tagihan Sekarang →";
-      heroBtn.style.background = isLunas ? "#16a34a" : "";
 
       document.querySelectorAll(".section-card .status-pill").forEach(function (pill) {
         const txt = pill.textContent.trim().toUpperCase();
@@ -394,7 +410,6 @@
         }
       });
     }
-
     function showTab(tabName) {
       ["home", "orders", "payments", "profile"].forEach(t => {
         const el = document.getElementById(t + "Tab");
@@ -432,40 +447,45 @@
       document.getElementById("otpInput").value = "";
     }
 
-        function openLegalModal(type) {
+    function openLegalModal(type) {
       const titleEl = document.getElementById("legalModalTitle");
       const bodyEl = document.getElementById("legalModalBody");
 
       if (type === "privacy") {
         titleEl.textContent = "Kebijakan Privasi Saku Pinjam";
-        bodyEl.innerHTML = `
-          <p style="margin-bottom:10px;"><strong>Terakhir diperbarui: Januari 2027</strong></p>
-          <p style="margin-bottom:10px;">Saku Pinjam berkomitmen melindungi kerahasiaan data pribadi pengguna sesuai standar keamanan informasi yang berlaku.</p>
-          <p style="margin-bottom:6px;"><strong>1. Data yang Dikumpulkan</strong></p>
-          <p style="margin-bottom:10px;">Kami mengumpulkan data identitas (Nama lengkap, NIK, foto KTP, foto swafoto/selfie), informasi kontak (nomor ponsel aktif), alamat domisili, serta informasi rekening bank tujuan pencairan.</p>
-          <p style="margin-bottom:6px;"><strong>2. Tujuan Penggunaan Data</strong></p>
-          <p style="margin-bottom:10px;">Data digunakan untuk verifikasi identitas (e-KYC), penilaian kelayakan kredit, proses pencairan dana, pengelolaan kontrak pinjaman, serta layanan dukungan pelanggan.</p>
-          <p style="margin-bottom:6px;"><strong>3. Keamanan &amp; Penyimpanan</strong></p>
-          <p style="margin-bottom:10px;">Seluruh informasi dilindungi menggunakan enkripsi data dan hanya dapat diakses oleh sistem terotorisasi selama masa kontrak pinjaman berlangsung.</p>
-          <p style="margin-bottom:6px;"><strong>4. Hak Pengguna</strong></p>
-          <p>Pengguna berhak melihat rincian data akun, riwayat transaksi, serta mengajukan pembaruan informasi melalui layanan bantuan resmi.</p>
-        `;
+        bodyEl.innerHTML =
+          "<p style='margin-bottom:10px;'><strong>Terakhir diperbarui: Januari 2027</strong></p>" +
+          "<p style='margin-bottom:10px;'>Saku Pinjam berkomitmen melindungi kerahasiaan data pribadi pengguna sesuai standar keamanan informasi yang berlaku.</p>" +
+          "<p style='margin-bottom:6px;'><strong>1. Data yang Dikumpulkan</strong></p>" +
+          "<p style='margin-bottom:10px;'>Kami mengumpulkan data identitas (Nama lengkap, NIK, foto KTP, foto swafoto/selfie), informasi kontak (nomor ponsel aktif), alamat domisili, serta informasi rekening bank tujuan pencairan.</p>" +
+          "<p style='margin-bottom:6px;'><strong>2. Tujuan Penggunaan Data</strong></p>" +
+          "<p style='margin-bottom:10px;'>Data digunakan untuk verifikasi identitas (e-KYC), penilaian kelayakan kredit, proses pencairan dana, pengelolaan kontrak pinjaman, serta layanan dukungan pelanggan.</p>" +
+          "<p style='margin-bottom:6px;'><strong>3. Keamanan &amp; Penyimpanan</strong></p>" +
+          "<p>Seluruh informasi dilindungi menggunakan enkripsi data dan hanya dapat diakses oleh sistem terotorisasi selama masa kontrak pinjaman berlangsung.</p>";
+      } else if (type === "complaint") {
+        titleEl.textContent = "Kontak Layanan Pengaduan";
+        bodyEl.innerHTML =
+          "<p style='margin-bottom:10px;'>Jika Anda memiliki pertanyaan terkait rincian tagihan, kendala transfer pembayaran, atau pembaruan data akun, silakan hubungi saluran bantuan resmi kami:</p>" +
+          "<p style='margin-bottom:8px;'><strong>📞 Call Center (24 Jam):</strong><br>1500-884</p>" +
+          "<p style='margin-bottom:8px;'><strong>💬 WhatsApp Layanan Nasabah:</strong><br>+62 811-8841-2027</p>" +
+          "<p style='margin-bottom:8px;'><strong>✉️ Email Pengaduan:</strong><br>cs@sakupinjam.co.id</p>" +
+          "<p style='margin-bottom:10px;'><strong>🕒 Jam Operasional:</strong><br>Senin – Minggu, Pukul 08.00 – 21.00 WIB</p>" +
+          "<p>Siapkan nomor ponsel terdaftar dan nomor kontrak (SP-2027-8841) untuk mempercepat proses pengecekan.</p>";
       } else {
         titleEl.textContent = "Ketentuan Layanan Saku Pinjam";
-        bodyEl.innerHTML = `
-          <p style="margin-bottom:10px;"><strong>Harap baca dengan saksama sebelum menggunakan layanan:</strong></p>
-          <p style="margin-bottom:6px;"><strong>1. Persyaratan Pengguna</strong></p>
-          <p style="margin-bottom:10px;">Layanan ini hanya diperuntukkan bagi Warga Negara Indonesia (WNI) berusia minimal 21 tahun yang memiliki e-KTP sah dan rekening bank aktif atas nama pribadi.</p>
-          <p style="margin-bottom:6px;"><strong>2. Ketentuan Pinjaman &amp; Tenor</strong></p>
-          <p style="margin-bottom:10px;">Nominal pencairan pokok, tenor pinjaman, serta total tagihan pelunasan tercantum secara transparan pada halaman Rincian Pinjaman setelah pengajuan disetujui.</p>
-          <p style="margin-bottom:6px;"><strong>3. Kewajiban Pembayaran</strong></p>
-          <p style="margin-bottom:10px;">Peminjam wajib melunasi tagihan sesuai tanggal jatuh tempo melalui kanal Virtual Account resmi yang tertera di aplikasi. Keterlambatan pembayaran dapat memengaruhi skor kredit dan batas limit berikutnya.</p>
-          <p style="margin-bottom:6px;"><strong>4. Larangan Penyalahgunaan</strong></p>
-          <p>Pengguna dilarang menggunakan identitas palsu atau rekening pihak lain dalam proses pengajuan maupun pencairan dana.</p>
-        `;
+        bodyEl.innerHTML =
+          "<p style='margin-bottom:10px;'><strong>Harap baca dengan saksama sebelum menggunakan layanan:</strong></p>" +
+          "<p style='margin-bottom:6px;'><strong>1. Persyaratan Pengguna</strong></p>" +
+          "<p style='margin-bottom:10px;'>Layanan ini hanya diperuntukkan bagi Warga Negara Indonesia (WNI) berusia minimal 21 tahun yang memiliki e-KTP sah dan rekening bank aktif atas nama pribadi.</p>" +
+          "<p style='margin-bottom:6px;'><strong>2. Ketentuan Pinjaman &amp; Tenor</strong></p>" +
+          "<p style='margin-bottom:10px;'>Nominal pencairan pokok, tenor pinjaman, serta total tagihan pelunasan tercantum secara transparan pada halaman Pesanan &amp; Pembayaran.</p>" +
+          "<p style='margin-bottom:6px;'><strong>3. Kewajiban Pembayaran</strong></p>" +
+          "<p style='margin-bottom:10px;'>Peminjam wajib melunasi tagihan sesuai tanggal jatuh tempo melalui kanal Virtual Account resmi yang tertera di aplikasi.</p>" +
+          "<p style='margin-bottom:6px;'><strong>4. Larangan Penyalahgunaan</strong></p>" +
+          "<p>Pengguna dilarang menggunakan identitas palsu atau rekening pihak lain dalam proses pengajuan maupun pencairan dana.</p>";
       }
 
-            document.getElementById("legalModal").classList.remove("hidden");
+      document.getElementById("legalModal").classList.remove("hidden");
     }
 
     function closeLegalModal() {
