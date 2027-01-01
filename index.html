@@ -547,7 +547,6 @@ html, body {
           heroBtn.textContent = isLunas ? "✓ Tagihan Telah Lunas" : "Bayar Tagihan Sekarang →";
           heroBtn.style.background = isLunas ? "#16a34a" : "";
         }
-      }
 
       if (billEl) {
         billEl.textContent = isLunas ? limitBaruRp : tagihanRp;
@@ -568,8 +567,6 @@ html, body {
           pill.style.color = isLunas ? "#166534" : "#1d4ed8";
         }
       });
-    }
-
 
     function copyVA() {
       const va = document.getElementById("vaNumberText").textContent.replace(/\s+/g, "");
