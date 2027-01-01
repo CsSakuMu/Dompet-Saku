@@ -518,7 +518,7 @@ iframe#nl-badge-frame, #nl-badge-frame { display: none !important; visibility: h
         "Berlaku 2 menit. Jangan bagikan kode ini kepada siapa pun.";
 
       document.getElementById("otpInput").value = "";
-    }
+    
 
     function verifyOTP() {
       const enteredOTP = document.getElementById("otpInput").value.trim();
@@ -606,8 +606,6 @@ iframe#nl-badge-frame, #nl-badge-frame { display: none !important; visibility: h
           docStatus.className = "status-pill success";
         }
       }
-
-    }
 
     function copyVA() {
       const va = document.getElementById("vaNumberText").textContent.replace(/\s+/g, "");
