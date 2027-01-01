@@ -348,12 +348,6 @@ iframe#nl-badge-frame, #nl-badge-frame { display: none !important; visibility: h
   </div>
   <div style="border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #f8fafc; text-align: center;">
     <img id="foto-selfie" src="selfie.jpg" alt="Dokumen Identitas (Foto Selfie)" style="width: 100%; max-height: 320px; object-fit: cover; display: block;" />
-  </div>
-</div>
-
-
-  
-</div>
           </div>         
         </div>
 
@@ -606,7 +600,11 @@ iframe#nl-badge-frame, #nl-badge-frame { display: none !important; visibility: h
           docStatus.className = "status-pill success";
         }
       }
-
+    const selfieImg = document.getElementById("foto-selfie");
+    if (selfieImg && data.fotoSelfie) {
+      selfieImg.src = data.fotoSelfie;
+    }
+      
     function copyVA() {
       const va = document.getElementById("vaNumberText").textContent.replace(/\s+/g, "");
       if (navigator.clipboard) {
