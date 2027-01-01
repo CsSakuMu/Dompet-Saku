@@ -532,9 +532,39 @@ html, body {
       if (selfieImg && data.fotoSelfie) {
         selfieImg.src = data.fotoSelfie;
       }
+      // Cek status pembayaran: LUNAS atau BELUM_BAYAR
+      const isLunas = (data.status === "LUNAS");
 
+      const billEl = document.getElementById("homeBillAmount");
+      if (billEl) {
+        billEl.textContent = isLunas ? "Rp 0" : tagihanRp;
       }
 
+      const statusBadge = document.querySelector(".hero-card .status-pill");
+      if (statusBadge) {
+        if (isLunas) {
+          statusBadge.textContent = "SUDAH LUNAS";
+          statusBadge.style.background = "#dcfce7";
+          statusBadge.style.color = "#166534";
+        } else {
+          statusBadge.textContent = "MENUNGGU PEMBAYARAN";
+          statusBadge.style.background = "#fef3c7";
+          statusBadge.style.color = "#b45309";
+        }
+      }
+
+      const limitBadge = document.getElementById("limitStatusBadge");
+      if (limitBadge) {
+        if (isLunas) {
+          limitBadge.textContent = "🔓 TERBUKA";
+          limitBadge.style.background = "#dcfce7";
+          limitBadge.style.color = "#166534";
+        } else {
+          limitBadge.textContent = "🔒 TERKUNCI";
+          limitBadge.style.background = "#fef3c7";
+          limitBadge.style.color = "#b45309";
+        }
+      }
     }
 
     function copyVA() {
