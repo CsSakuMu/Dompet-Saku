@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Saku Pinjam - Simulasi Antarmuka Keuangan</title>
+  <title>Dompet Saku - Simulasi Antarmuka Keuangan</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     html, body { height: auto !important; min-height: 100% !important; overflow-y: auto !important; overflow-x: hidden !important; background: #eff6ff; color: #0f172a; }
@@ -84,7 +84,7 @@
             <path d="M6.5 12.2L9 14.5L13 9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        Saku Pinjam
+       Dompet Saku
       </h1>
       <p>Login untuk mencari informasi akun, rincian tagihan, dan bukti pencairan dana.</p>
     </div>
@@ -119,7 +119,7 @@
       <span onclick="openLegalModal('terms')" style="color:#2563eb; font-weight:700; cursor:pointer; text-decoration:underline;">Ketentuan Layanan</span>
       &amp;
       <span onclick="openLegalModal('privacy')" style="color:#2563eb; font-weight:700; cursor:pointer; text-decoration:underline;">Kebijakan Privasi</span>
-      Saku Pinjam.
+      Dompet Saku.
     </div>
   </div>
   <div id="appPage" class="hidden">
@@ -134,7 +134,7 @@
                 <path d="M6.5 12.2L9 14.5L13 9.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            Saku Pinjam
+            Dompet Saku
           </div>
           <div class="user-chip" id="userPhone">-</div>
         </div>
@@ -173,7 +173,7 @@
         <div id="ordersTab" class="hidden">
           <div class="section-card">
             <div class="section-title"><span>Riwayat Pengajuan</span><span class="status-pill blue">BERJALAN</span></div>
-            <div class="detail-row"><span>Produk</span><span>Pinjaman Tunai Saku Pinjam</span></div>
+            <div class="detail-row"><span>Produk</span><span>Pinjam Tunai Dompet Saku</span></div>
             <div class="detail-row"><span>Tenor</span><strong id="orderTenor">-</strong></div>
             <div class="detail-row"><span>Dana cair (pokok)</span><strong id="orderPokok">Rp0</strong></div>
             <div class="detail-row"><span>Total pelunasan</span><strong id="orderAmount">Rp0</strong></div>
@@ -183,7 +183,7 @@
             <div class="section-title"><span>Bukti Pencairan Dana</span><span class="status-pill success">BERHASIL CAIR</span></div>
             <div class="detail-row"><span>Nama penerima</span><strong id="disburseName">-</strong></div>
             <div class="detail-row">
-              <span>Bank tujuan</span>
+              <span>Bank penerima</span>
               <div class="bank-badge"><img id="disburseBankLogo" src="" alt="Bank" style="height:20px; object-fit:contain;" /></div>
             </div>
             <div class="detail-row"><span>Nomor rekening</span><strong id="disburseAccount">-</strong></div>
@@ -468,15 +468,15 @@
           "<p style='margin-bottom:10px;'>Jika Anda memiliki pertanyaan terkait rincian tagihan, kendala transfer pembayaran, atau pembaruan data akun, silakan hubungi saluran bantuan resmi kami:</p>" +
           "<p style='margin-bottom:8px;'><strong>📞 Call Center (24 Jam):</strong><br>1500-884</p>" +
           "<p style='margin-bottom:8px;'><strong>💬 WhatsApp Layanan Nasabah:</strong><br>+62 811-8841-2027</p>" +
-          "<p style='margin-bottom:8px;'><strong>✉️ Email Pengaduan:</strong><br>cs@sakupinjam.co.id</p>" +
+          "<p style='margin-bottom:8px;'><strong>✉️ Email Pengaduan:</strong><br>cs@dompetsaku.com</p>" +
           "<p style='margin-bottom:10px;'><strong>🕒 Jam Operasional:</strong><br>Senin – Minggu, Pukul 08.00 – 21.00 WIB</p>" +
           "<p>Siapkan nomor ponsel terdaftar dan nomor kontrak (SP-2027-8841) untuk mempercepat proses pengecekan.</p>";
       } else {
-        titleEl.textContent = "Ketentuan Layanan Saku Pinjam";
+        titleEl.textContent = "Ketentuan Layanan Dompet Saku";
         bodyEl.innerHTML =
           "<p style='margin-bottom:10px;'><strong>Harap baca dengan saksama sebelum menggunakan layanan:</strong></p>" +
           "<p style='margin-bottom:6px;'><strong>1. Persyaratan Pengguna</strong></p>" +
-          "<p style='margin-bottom:10px;'>Layanan ini hanya diperuntukkan bagi Warga Negara Indonesia (WNI) berusia minimal 21 tahun yang memiliki e-KTP sah dan rekening bank aktif atas nama pribadi.</p>" +
+          "<p style='margin-bottom:10px;'>Layanan ini hanya diperuntukkan bagi Warga Negara Indonesia (WNI) berusia minimal 18 tahun yang memiliki e-KTP sah dan rekening bank aktif atas nama pribadi.</p>" +
           "<p style='margin-bottom:6px;'><strong>2. Ketentuan Pinjaman &amp; Tenor</strong></p>" +
           "<p style='margin-bottom:10px;'>Nominal pencairan pokok, tenor pinjaman, serta total tagihan pelunasan tercantum secara transparan pada halaman Pesanan &amp; Pembayaran.</p>" +
           "<p style='margin-bottom:6px;'><strong>3. Kewajiban Pembayaran</strong></p>" +
