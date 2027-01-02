@@ -18,7 +18,7 @@ const customers = {
     tenor: "7 Hari",
     tagihan: 2000000,
     fotoKtp: "ktp1.jpg",
-    fotoSelfie: "selfie.jpg",
+    fotoSelfie: "selfie1.jpg",
     pencairan: {
       nama: "Nasabah Uji 01 (Budi)",
       bank: "BCA",
